@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#010102" media="(prefers-color-scheme: dark)">
+<title>WOOJIN KIM · 김우진 — 물리치료사 | 공개 프로필</title>
+<meta name="description" content="물리치료사 김우진(WOOJIN KIM)의 공개 프로필 — 경력, 임상 분야, 교육, 활동, 수상.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235E6AD2'/%3E%3Cpath d='M8 20 L12 12 L16 19 L20 12 L24 20' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* =====================================================================
+   WOOJIN KIM · 공개 프로필 (1-page · offline · zero PII)
+   Light = Apple clean glass  ↔  Dark = Linear precision dark (auto)
+   ===================================================================== */
+:root{
+  color-scheme: light dark;
+  --bg:#F5F5F7;
+  --glow-1:rgba(0,113,227,.16);
+  --glow-2:rgba(122,92,255,.12);
+  --glow-3:rgba(255,159,10,.07);
+  --ink:#1D1D1F;
+  --ink-2:#3A3A3C;
+  --quiet:#6E6E73;
+  --faint:#86868B;
+  --line:rgba(0,0,0,.08);
+  --line-strong:rgba(0,0,0,.16);
+  --glass:rgba(255,255,255,.66);
+  --glass-border:rgba(255,255,255,.85);
+  --glass-edge:rgba(0,0,0,.05);
+  --glass-blur:blur(22px) saturate(180%);
+  --shadow:0 1px 1px rgba(0,0,0,.03), 0 10px 30px rgba(0,0,0,.07), inset 0 1px 0 rgba(255,255,255,.9);
+  --accent:#0071E3;
+  --accent-ink:#0063C6;
+  --accent-soft:rgba(0,113,227,.10);
+  --accent-line:rgba(0,113,227,.22);
+  --chip:rgba(0,0,0,.045);
+  --card-inner:rgba(255,255,255,.55);
+  --radius:24px;
+  --radius-s:15px;
+  --mono:ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Noto Sans Mono CJK KR", Consolas, monospace;
+  --sans:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", "Pretendard",
+    "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#010102;
+    --glow-1:rgba(94,106,210,.30);
+    --glow-2:rgba(130,143,255,.10);
+    --glow-3:rgba(94,106,210,0);
+    --ink:#F7F8F8;
+    --ink-2:#D0D6E0;
+    --quiet:#8A8F98;
+    --faint:#62666D;
+    --line:#23252A;
+    --line-strong:#34373F;
+    --glass:#141516;
+    --glass-border:#23252A;
+    --glass-edge:transparent;
+    --glass-blur:none;
+    --shadow:inset 0 1px 0 rgba(255,255,255,.04), 0 18px 44px rgba(0,0,0,.55);
+    --accent:#828FFF;
+    --accent-ink:#A6B0FF;
+    --accent-soft:rgba(94,106,210,.16);
+    --accent-line:rgba(130,143,255,.28);
+    --chip:rgba(255,255,255,.055);
+    --card-inner:#101113;
+    --radius:18px;
+    --radius-s:12px;
+  }
+}
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+html{ background:var(--bg); }
+body{
+  font-family:var(--sans);
+  font-size:15px; line-height:1.6; letter-spacing:-.01em;
+  color:var(--ink); background:var(--bg);
+  min-height:100vh; min-height:100dvh;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+.mono{ font-family:var(--mono); font-variant-numeric:tabular-nums; }
+.num{ font-variant-numeric:tabular-nums; }
+
+/* layered background — soft glass blobs (light) / hairline grid (dark) */
+.aura{ position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(64% 40% at 8% -4%, var(--glow-1) 0%, transparent 72%),
+    radial-gradient(56% 36% at 104% 10%, var(--glow-2) 0%, transparent 72%),
+    radial-gradient(50% 32% at 14% 104%, var(--glow-3) 0%, transparent 72%);
+}
+@media (prefers-color-scheme: dark){
+  .aura::after{ content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(75% 46% at 62% 0%, #000 0%, transparent 78%);
+    mask-image:radial-gradient(75% 46% at 62% 0%, #000 0%, transparent 78%);
+    opacity:.55;
+  }
+}
+
+.wrap{
+  width:100%; max-width:620px; margin:0 auto;
+  padding:max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+          calc(40px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+
+/* ---------- glass surface ---------- */
+.glass{
+  position:relative;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);
+  box-shadow:0 0 0 .5px var(--glass-edge), var(--shadow);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{ padding:20px 20px 20px; overflow:hidden; }
+.hero-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.eyebrow{ font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--quiet); }
+.badge{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:4px 9px 4px 8px; border-radius:999px;
+  border:1px solid var(--line); background:var(--chip);
+  font-family:var(--mono); font-size:9px; font-weight:700; letter-spacing:.14em; color:var(--quiet);
+}
+.badge .dot{ width:5px; height:5px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.hero-name{
+  margin-top:16px; font-size:clamp(33px, 9.6vw, 42px); font-weight:800;
+  letter-spacing:-.045em; line-height:1; color:var(--ink); white-space:nowrap;
+}
+.hero-ko{ margin-top:9px; font-size:15px; font-weight:700; color:var(--quiet); letter-spacing:-.005em; }
+.hero-ko .sep{ color:var(--faint); font-weight:400; margin:0 3px; }
+.hero-tag{
+  margin-top:14px; padding-left:11px; border-left:2px solid var(--accent);
+  font-size:16.5px; font-weight:700; letter-spacing:-.025em; line-height:1.4; color:var(--ink-2);
+}
+.stats{
+  margin-top:18px; display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--line); padding-top:14px; gap:10px;
+}
+.stat{ min-width:0; padding-left:11px; border-left:1px solid var(--line); }
+.stat:first-child{ padding-left:0; border-left:0; }
+.stat-k{ display:block; font-size:8.5px; font-weight:700; letter-spacing:.13em; color:var(--faint); white-space:nowrap; }
+.stat-v{ display:block; margin-top:4px; font-size:14.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); white-space:nowrap; }
+.fields{ list-style:none; margin-top:16px; display:flex; flex-wrap:wrap; gap:6px; }
+.fields li{
+  padding:5px 10px; border-radius:999px; background:var(--chip);
+  font-size:12px; font-weight:650; color:var(--ink-2); letter-spacing:-.01em;
+}
+.hero-wave{ position:absolute; left:0; right:0; bottom:0; width:100%; height:44px; pointer-events:none; opacity:.34; }
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.sec{ margin-top:26px; }
+.sec-head{ display:flex; align-items:baseline; gap:8px; margin-bottom:10px; padding:0 4px; }
+.sec-no{ font-size:10.5px; font-weight:700; letter-spacing:.08em; color:var(--accent); }
+.sec-t{ font-size:18px; font-weight:800; letter-spacing:-.03em; color:var(--ink); line-height:1.2; }
+.sec-en{ margin-left:auto; font-size:9.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); white-space:nowrap; }
+
+/* ---------- 01 about ---------- */
+.about{ padding:18px 18px 17px; }
+.about-tx{ font-size:14.5px; line-height:1.78; color:var(--ink-2); letter-spacing:-.015em; }
+.about-tx [data-tenure]{ font-weight:800; color:var(--ink); }
+.quote{ position:relative; margin-top:14px; padding:14px 0 2px; border-top:1px solid var(--line); }
+.quote::before{ content:""; position:absolute; left:0; top:16px; bottom:5px; width:2px; border-radius:2px; background:var(--accent); }
+.quote p{ padding-left:12px; font-size:13px; line-height:1.65; font-weight:600; color:var(--quiet); letter-spacing:-.01em; }
+
+/* ---------- 02 focus ---------- */
+.focus-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+.focus{ padding:14px 14px 15px; border-radius:var(--radius-s); }
+.focus-no{ display:block; font-size:9.5px; font-weight:700; letter-spacing:.12em; color:var(--accent); }
+.focus h3{ margin-top:8px; font-size:13.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3; color:var(--ink); }
+.focus p{ margin-top:6px; font-size:11.5px; line-height:1.62; color:var(--quiet); letter-spacing:-.005em; }
+
+/* ---------- 03 career ---------- */
+.career{ padding:17px 18px 19px; }
+.career-meta{
+  display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+  font-size:11px; color:var(--quiet); padding-bottom:14px; border-bottom:1px solid var(--line);
+}
+.career-meta b{ font-weight:700; color:var(--ink-2); }
+.career-meta .pip{ width:3px; height:3px; border-radius:50%; background:var(--faint); }
+.timeline{ list-style:none; position:relative; padding-left:20px; margin-top:16px; }
+.timeline::before{ content:""; position:absolute; left:4px; top:7px; bottom:8px; width:1px; background:var(--line-strong); }
+.tl{ position:relative; padding-bottom:20px; }
+.tl:last-child{ padding-bottom:0; }
+.tl::before{
+  content:""; position:absolute; left:-20.5px; top:5px; width:9px; height:9px; border-radius:50%;
+  background:var(--glass); border:2px solid var(--accent);
+}
+.tl[data-now]::before{ background:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
+.tl-head{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.tl-period{ font-size:10.5px; font-weight:700; letter-spacing:.02em; color:var(--accent-ink); }
+.chip{
+  display:inline-flex; align-items:center; padding:2px 7px; border-radius:999px;
+  background:var(--chip); color:var(--quiet); font-size:10px; font-weight:700; letter-spacing:-.005em; line-height:1.5;
+}
+.chip.accent{ background:var(--accent-soft); color:var(--accent-ink); }
+.tl-org{ margin-top:4px; font-size:15.5px; font-weight:800; letter-spacing:-.025em; line-height:1.35; color:var(--ink); }
+.tl-desc{ margin-top:3px; font-size:13px; color:var(--quiet); line-height:1.55; }
+.tl-sub{ margin-top:9px; padding:3px 11px; border-radius:12px; background:var(--chip); }
+.sub-row{ padding:7px 0; display:flex; flex-direction:column; gap:1px; }
+.sub-row + .sub-row{ border-top:1px solid var(--line); }
+.sub-p{ font-size:10px; font-weight:700; letter-spacing:.03em; color:var(--quiet); }
+.sub-d{ font-size:12.5px; color:var(--ink-2); line-height:1.5; letter-spacing:-.01em; }
+
+/* ---------- 04 education & training ---------- */
+.edu{ padding:17px 18px; display:flex; align-items:center; gap:13px; }
+.edu-ico{
+  flex:none; width:42px; height:42px; border-radius:13px; display:grid; place-items:center;
+  background:var(--accent-soft); color:var(--accent);
+}
+.edu-ico svg{ width:20px; height:20px; display:block; }
+.edu-school{ font-size:15.5px; font-weight:800; letter-spacing:-.025em; line-height:1.3; color:var(--ink); }
+.edu-school span{ font-weight:600; color:var(--ink-2); margin-left:4px; font-size:14px; }
+.edu-meta{ margin-top:3px; font-size:12px; color:var(--quiet); }
+.lic-row{
+  margin-top:12px; padding:12px 15px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  border-radius:var(--radius-s); background:var(--chip);
+}
+.lic-k{ display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:800; color:var(--ink); letter-spacing:-.015em; }
+.lic-k svg{ width:14px; height:14px; color:var(--accent); }
+.lic-v{ font-size:11.5px; color:var(--quiet); white-space:nowrap; }
+
+.train{ margin-top:10px; padding:4px 18px; }
+.tg{ padding:14px 0 15px; }
+.tg + .tg{ border-top:1px solid var(--line); }
+.tg-h{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:12.5px; font-weight:800; letter-spacing:-.005em; color:var(--ink); }
+.tg-n{ font-size:10px; font-weight:700; letter-spacing:.08em; color:var(--faint); }
+.tg ul{ list-style:none; margin-top:10px; display:grid; gap:9px; }
+.tr{ position:relative; padding-left:11px; }
+.tr::before{ content:""; position:absolute; left:0; top:7px; width:4px; height:4px; border-radius:50%; background:var(--accent); opacity:.55; }
+.tr-n{ display:block; font-size:13px; font-weight:650; color:var(--ink-2); letter-spacing:-.015em; line-height:1.45; }
+.tr-n em{ font-style:normal; font-weight:600; font-size:10.5px; color:var(--accent-ink); margin-left:5px; letter-spacing:0; }
+.tr-m{ display:block; margin-top:1px; font-size:11px; color:var(--quiet); line-height:1.5; }
+
+/* ---------- 05 activities ---------- */
+.act-feat{ padding:18px 18px 17px; overflow:hidden;
+  background:linear-gradient(135deg, var(--glass) 20%, var(--card-inner) 100%);
+}
+.act-orbit{ position:absolute; right:-70px; top:-86px; width:210px; height:210px; pointer-events:none; }
+.act-orbit i{ position:absolute; inset:0; border-radius:50%; border:1px solid var(--accent-line); }
+.act-orbit i:last-child{ inset:34px; border-color:var(--line-strong); }
+.act-top{ position:relative; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.act-t{ position:relative; margin-top:9px; font-size:18px; font-weight:800; letter-spacing:-.035em; line-height:1.3; color:var(--ink); }
+.act-t.small{ font-size:15.5px; }
+.act-sub{ position:relative; margin-top:3px; font-size:12px; color:var(--quiet); letter-spacing:0; }
+.act-d{ position:relative; margin-top:9px; font-size:13px; line-height:1.65; color:var(--ink-2); letter-spacing:-.01em; }
+.act{ margin-top:10px; padding:16px 18px 17px; }
+
+/* ---------- 06 awards ---------- */
+.award-feat{ padding:17px 18px; display:flex; align-items:flex-start; gap:13px; }
+.award-ico{
+  flex:none; width:42px; height:42px; border-radius:13px; display:grid; place-items:center;
+  background:var(--accent-soft); color:var(--accent);
+}
+.award-ico svg{ width:20px; height:20px; display:block; }
+.award-t{ margin-top:3px; font-size:15.5px; font-weight:800; letter-spacing:-.025em; line-height:1.35; color:var(--ink); }
+.award-issuer{ margin-top:2px; font-size:12px; color:var(--quiet); }
+.award-d{ margin-top:7px; font-size:12.5px; line-height:1.62; color:var(--ink-2); letter-spacing:-.01em; }
+.award-list{ list-style:none; margin-top:10px; padding:2px 18px; }
+.award-list li{ display:grid; grid-template-columns:62px minmax(0,1fr); gap:12px; padding:13px 0; }
+.award-list li + li{ border-top:1px solid var(--line); }
+.award-date{ font-size:9.5px; font-weight:700; letter-spacing:.02em; color:var(--faint); padding-top:3px; }
+.award-name{ font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.4; color:var(--ink); display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.award-meta{ margin-top:3px; font-size:11.5px; color:var(--quiet); line-height:1.55; }
+
+/* ---------- footer ---------- */
+.foot{ margin-top:32px; text-align:center; padding:0 8px; }
+.foot-rule{ width:28px; height:1px; margin:0 auto 14px; background:var(--line-strong); }
+.foot-note{ font-size:11.5px; font-weight:600; color:var(--quiet); letter-spacing:-.01em; }
+.foot-sig{ margin-top:7px; font-size:9px; font-weight:700; letter-spacing:.2em; color:var(--faint); }
+
+/* ---------- motion ---------- */
+@keyframes rise{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+@keyframes draw{ from{ stroke-dashoffset:520; } to{ stroke-dashoffset:0; } }
+.hero{ animation:rise .55s cubic-bezier(.2,.7,.2,1) both; }
+.sec{ animation:rise .55s cubic-bezier(.2,.7,.2,1) both; }
+.sec:nth-of-type(1){ animation-delay:.04s; }
+.sec:nth-of-type(2){ animation-delay:.08s; }
+.sec:nth-of-type(3){ animation-delay:.12s; }
+.sec:nth-of-type(4){ animation-delay:.16s; }
+.sec:nth-of-type(5){ animation-delay:.20s; }
+.sec:nth-of-type(6){ animation-delay:.24s; }
+.hero-wave path{ stroke-dasharray:520; animation:draw 1.6s cubic-bezier(.3,.6,.2,1) .15s both; }
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation:none !important; transition:none !important; }
+}
+@media (max-width: 340px){
+  .focus-grid{ grid-template-columns:1fr; }
+  .hero-name{ font-size:30px; }
+}
+@media (min-width: 560px){
+  .wrap{ padding-top:34px; }
+  .hero{ padding:26px 26px 24px; }
+  .about, .career{ padding:20px 22px 21px; }
+  .focus-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+}
+@media print{
+  .aura, .hero-wave, .act-orbit{ display:none; }
+  .glass{ box-shadow:none; background:#fff; border-color:#ddd; }
+  body{ background:#fff; }
+}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+
+<main class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero glass">
+    <div class="hero-top">
+      <span class="eyebrow">Physical Therapist</span>
+      <span class="badge"><i class="dot"></i>PUBLIC PROFILE</span>
+    </div>
+    <h1 class="hero-name">WOOJIN KIM</h1>
+    <p class="hero-ko">김우진 <span class="sep">·</span> 물리치료사</p>
+    <p class="hero-tag">움직임을 읽고, 일상을 되돌리는 사람</p>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-k mono">CLINICAL TENURE</span>
+        <strong class="stat-v" data-tenure>5년 9개월 차</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-k mono">SINCE</span>
+        <strong class="stat-v num">2021.04</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-k mono">INSTITUTIONS</span>
+        <strong class="stat-v num">3개 기관</strong>
+      </div>
+    </div>
+
+    <ul class="fields" aria-label="전문 분야">
+      <li>신경계</li><li>호흡</li><li>근골격</li><li>스포츠 재활</li>
+    </ul>
+
+    <svg class="hero-wave" viewBox="0 0 380 44" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 30 C 55 30, 82 8, 130 14 C 178 20, 196 36, 244 21 C 292 7, 325 18, 380 11" stroke="var(--accent)" stroke-width="1"/>
+      <path d="M0 36 C 60 36, 92 18, 140 23 C 188 28, 206 39, 254 27 C 302 15, 330 25, 380 19" stroke="var(--accent)" stroke-width="0.7" opacity=".5"/>
+    </svg>
+  </header>
+
+  <!-- ================= 01 ABOUT ================= -->
+  <section class="sec" aria-labelledby="s-about">
+    <div class="sec-head">
+      <span class="sec-no mono">01</span>
+      <h2 class="sec-t" id="s-about">소개</h2>
+      <span class="sec-en mono">About</span>
+    </div>
+    <div class="about glass">
+      <p class="about-tx">임상 <span data-tenure>5년 9개월 차</span> 물리치료사입니다. 외래 운동치료 3년(원내 운영 방문재활은 외래치료 시작과 동시에 1년 담당), 재활요양 운동치료와 호흡 물리치료를 경험하며 신경계 물리치료와 기능적 움직임, 호흡 물리치료를 중심으로 근골격·스포츠 재활까지 영역을 넓혀 왔습니다. 2026 나고야 패러 아시안게임 의무지원으로 국제 스포츠 재활 현장을 경험했습니다.</p>
+      <blockquote class="quote">
+        <p>치료사의 기술이나 자격증을 쌓는 일보다, 환자에게 실제로 더 좋은 치료를 제공하는 것이 늘 1순위였습니다.</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ================= 02 CLINICAL FOCUS ================= -->
+  <section class="sec" aria-labelledby="s-focus">
+    <div class="sec-head">
+      <span class="sec-no mono">02</span>
+      <h2 class="sec-t" id="s-focus">임상 분야</h2>
+      <span class="sec-en mono">Clinical Focus</span>
+    </div>
+    <div class="focus-grid">
+      <article class="focus glass">
+        <span class="focus-no mono">01</span>
+        <h3>신경계 물리치료</h3>
+        <p>Bobath - Basic Course · PNF - Advanced Course · Vojta Introduction 교육을 기반으로 신경계 환자의 평가와 중재를 설계합니다.</p>
+      </article>
+      <article class="focus glass">
+        <span class="focus-no mono">02</span>
+        <h3>기능적 움직임</h3>
+        <p>KAOMPT, 경근학 A Course, KEMA Professional — 통증과 움직임 제한을 기능적으로 평가하고 운동을 설계합니다.</p>
+      </article>
+      <article class="focus glass">
+        <span class="focus-no mono">03</span>
+        <h3>호흡 물리치료</h3>
+        <p>호흡 물리치료 프로토콜 운용(T-tube · Cough Assist · Air Stacking)</p>
+      </article>
+      <article class="focus glass">
+        <span class="focus-no mono">04</span>
+        <h3>스포츠 재활</h3>
+        <p>2026 나고야 패러 아시안게임 의무지원 참여. 스포츠 재활 현장 경험을 바탕으로 근골격·스포츠 영역을 넓히고 있습니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 03 CAREER ================= -->
+  <section class="sec" aria-labelledby="s-career">
+    <div class="sec-head">
+      <span class="sec-no mono">03</span>
+      <h2 class="sec-t" id="s-career">경력</h2>
+      <span class="sec-en mono">Career Timeline</span>
+    </div>
+    <div class="career glass">
+      <p class="career-meta">
+        <span class="mono">2021.04 — 현재</span><span class="pip"></span>
+        <b><span data-tenure-short>5년 9개월</span></b><span class="pip"></span>
+        <span>재직 총 3개 기관</span>
+      </p>
+      <ol class="timeline">
+        <li class="tl" data-now>
+          <div class="tl-head">
+            <span class="tl-period mono">2026.07 — 현재</span>
+            <span class="chip accent">재직 중</span>
+          </div>
+          <h3 class="tl-org">에스알씨(SRC)노인전문병원</h3>
+          <p class="tl-desc">재활요양 운동치료</p>
+        </li>
+        <li class="tl">
+          <div class="tl-head">
+            <span class="tl-period mono">2021.08 — 2026.07 · 5년</span>
+          </div>
+          <h3 class="tl-org">SRC재활병원</h3>
+          <div class="tl-sub">
+            <div class="sub-row">
+              <span class="sub-p mono">2021.08 — 2023.05</span>
+              <span class="sub-d">호흡 물리치료 · 운동치료</span>
+            </div>
+            <div class="sub-row">
+              <span class="sub-p mono">2023.06 — 2024.06</span>
+              <span class="sub-d">외래 · 방문재활 (원내 운영)</span>
+            </div>
+            <div class="sub-row">
+              <span class="sub-p mono">2024.06 — 2026.06</span>
+              <span class="sub-d">외래</span>
+            </div>
+          </div>
+        </li>
+        <li class="tl">
+          <div class="tl-head">
+            <span class="tl-period mono">2021.04 — 2021.08 · 5개월</span>
+          </div>
+          <h3 class="tl-org">일산중심재활병원</h3>
+          <p class="tl-desc">신경계 물리치료</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 04 EDUCATION & TRAINING ================= -->
+  <section class="sec" aria-labelledby="s-edu">
+    <div class="sec-head">
+      <span class="sec-no mono">04</span>
+      <h2 class="sec-t" id="s-edu">학력 · 교육</h2>
+      <span class="sec-en mono">Education · Training</span>
+    </div>
+
+    <div class="edu glass">
+      <span class="edu-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5Z"/><path d="M6.5 11.6v4.6c1.6 1.4 3.5 2.1 5.5 2.1s3.9-.7 5.5-2.1v-4.6"/><path d="M21.5 9.5v5"/></svg>
+      </span>
+      <div>
+        <h3 class="edu-school">단국대학교 <span>물리치료학과</span></h3>
+        <p class="edu-meta">대학교(4년) 졸업</p>
+      </div>
+    </div>
+
+    <div class="lic-row glass" style="border-radius:var(--radius-s); box-shadow:none; border-color:var(--line);">
+      <span class="lic-k">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.6 7.5 9.5 4.4-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>
+        물리치료사 면허
+      </span>
+      <span class="lic-v">보건복지부 발급</span>
+    </div>
+
+    <div class="train glass">
+      <div class="tg">
+        <h3 class="tg-h"><span>신경계 · 운동조절</span><span class="tg-n mono">07</span></h3>
+        <ul>
+          <li class="tr">
+            <span class="tr-n">Bobath - Basic Course <em>IBITA recognized</em></span>
+            <span class="tr-m">대한보바스협회 · 2023.06 — 08 · 120시간</span>
+          </li>
+          <li class="tr">
+            <span class="tr-n">PNF - Advanced Course</span>
+            <span class="tr-m">대한PNF협회 · 2023.02 · 60시간</span>
+          </li>
+          <li class="tr">
+            <span class="tr-n">PNF - Basic Course</span>
+            <span class="tr-m">대한PNF협회 · 2022.07 · 60시간</span>
+          </li>
+          <li class="tr">
+            <span class="tr-n">Bobath - Movement Analysis 4 modules</span>
+            <span class="tr-m">Postural Control · Grasping &amp; Hand · Reaching &amp; Shoulder · Locomotion · 2022</span>
+          </li>
+          <li class="tr">
+            <span class="tr-n">Bobath - Introductory Course</span>
+            <span class="tr-m">대한보바스협회 · 2022.02 · 18시간</span>
+          </li>
+          <li class="tr">
+            <span class="tr-n">Vojta Introduction (보이타 소개 강좌)</span>
+            <span class="tr-m">대한보이타학회 · 2025.08 · 12시간</span>
+          </li>
+          <li class="tr">
+            <span class="tr-n">KEMA Professional</span>
+            <span class="tr-m">KEMA · 2026.09 (Introduction 2026.01)</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tg">
+        <h3 class="tg-h"><span>호흡 물리치료</span><span class="tg-n mono">02</span></h3>
+        <ul>
+          <li class="tr">
+            <span class="tr-n">KACRPT - 호흡 물리치료 Basic Course</span>
+            <span class="tr-m">대한심장호흡물리치료학회 · 2022.03 · 10시간/주</span>
+          </li>
+          <li class="tr">
+            <span class="tr-n">KACRPT - 호흡 물리치료 Intermediate Course</span>
+            <span class="tr-m">대한심장호흡물리치료학회 · 2022.05 · 20시간/2주</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tg">
+        <h3 class="tg-h"><span>근골격 · 도수 · 움직임</span><span class="tg-n mono">07</span></h3>
+        <ul>
+          <li class="tr">
+            <span class="tr-n">KAOMPT - Introduction of OMPT</span>
+            <span class="tr-m">대한정형도수물리치료학회 · 2022.02 · 5시간</span>
+          </li>
+          <li class="tr">
+            <span class="tr-n">KAOMPT - Radiology Course</span>
+            <span class="tr-m">대한정형도수물리치료학회 · 2022.02 · 10시간</span>
+          </li>
+          <li class="tr">
+            <span class="tr-n">KAOMPT - Spinal Manipulation</span>
+            <span class="tr-m">대한정형도수물리치료학회 · 2022.03 · 5시간</span>
+          </li>
+          <li class="tr">
+            <span class="tr-n">KAOMPT - Pelvic Dysfunction Assessment</span>
+            <span class="tr-m">대한정형도수물리치료학회 · 2022.04 · 6시간</span>
+          </li>
+          <li class="tr">
+            <span class="tr-n">KAOMPT - International Special Course</span>
+            <span class="tr-m">대한정형도수물리치료학회 · 2022.03</span>
+          </li>
+          <li class="tr">
+            <span class="tr-n">경근학 A Course</span>
+          </li>
+          <li class="tr">
+            <span class="tr-n">KRPTA - Introductory Course</span>
+            <span class="tr-m">대한로봇물리치료학회 · 2023.10 · 4시간</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tg">
+        <h3 class="tg-h"><span>기타 자격</span><span class="tg-n mono">03</span></h3>
+        <ul>
+          <li class="tr">
+            <span class="tr-n">ITQ - 한글파워포인트 B · 아래한글 B · 인터넷 A</span>
+            <span class="tr-m">한국생산성본부(KPC) · 2009 / 2018</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 ACTIVITIES ================= -->
+  <section class="sec" aria-labelledby="s-act">
+    <div class="sec-head">
+      <span class="sec-no mono">05</span>
+      <h2 class="sec-t" id="s-act">활동</h2>
+      <span class="sec-en mono">Activities</span>
+    </div>
+
+    <article class="act-feat glass">
+      <span class="act-orbit" aria-hidden="true"><i></i><i></i></span>
+      <div class="act-top">
+        <span class="eyebrow">2026.10.16 — 10.25</span>
+        <span class="chip accent">의무지원</span>
+      </div>
+      <h3 class="act-t">2026 나고야 패러 아시안게임</h3>
+      <p class="act-sub">Asian Para Games · Nagoya</p>
+      <p class="act-d">국제 스포츠 재활 현장에서 의무지원으로 참여했습니다.</p>
+    </article>
+
+    <article class="act glass">
+      <div class="act-top">
+        <span class="eyebrow">수어 동아리 · 활동 중</span>
+      </div>
+      <h3 class="act-t small">수어리 중급반</h3>
+      <p class="act-sub">경기 광주 농아인협회 수어 동아리</p>
+      <p class="act-d">경기 광주 농아인협회 수어 동아리 ‘수어리’ 중급반에서 수어를 배우고 있습니다.</p>
+    </article>
+  </section>
+
+  <!-- ================= 06 AWARDS ================= -->
+  <section class="sec" aria-labelledby="s-award">
+    <div class="sec-head">
+      <span class="sec-no mono">06</span>
+      <h2 class="sec-t" id="s-award">수상</h2>
+      <span class="sec-en mono">Awards</span>
+    </div>
+
+    <article class="award-feat glass">
+      <span class="award-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c3.4 4.3 6 7.5 6 10.7a6 6 0 0 1-12 0c0-3.2 2.6-6.4 6-10.7Z"/><path d="M8.6 14.4c.2 1.6 1.4 2.8 3 3"/></svg>
+      </span>
+      <div>
+        <span class="eyebrow">2025.03.30</span>
+        <h3 class="award-t">헌혈 25회 유공장·유공패</h3>
+        <p class="award-issuer">대한산업보건협회 한마음혈액원</p>
+        <p class="award-d">헌혈 25회를 기념하여 대한산업보건협회 한마음혈액원에서 수여받은 유공장·유공패입니다.</p>
+      </div>
+    </article>
+
+    <ul class="award-list glass">
+      <li>
+        <span class="award-date mono">2026.10.31</span>
+        <div>
+          <h4 class="award-name">2026년 경기도 수어경연대회 <span class="chip accent">금상</span></h4>
+          <p class="award-meta">사단법인 한국농아인협회 경기도협회장 · 팀 너른고을 수어리</p>
+        </div>
+      </li>
+      <li>
+        <span class="award-date mono">2020.11.19</span>
+        <div>
+          <h4 class="award-name">2020학년도 보건복지대학 학술대회 <span class="chip">장려상</span></h4>
+          <p class="award-meta">단국대학교 보건복지대학장 · 발표 주제 — 치료실 환경에서 지진 대피를 위한 안전 설비</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="foot">
+    <div class="foot-rule" aria-hidden="true"></div>
+    <p class="foot-note">공개용 프로필 · 개인 연락처/면허번호 비공개</p>
+    <p class="foot-sig mono">WOOJIN KIM · PHYSICAL THERAPIST</p>
+  </footer>
+
+</main>
+
+<script>
+/* 임상 연차 — 경력 기간(2021.04 ~ 현재)에서 매월 자동 계산.
+   포트폴리오 앱과 같은 포함 계산: 2021.04 ~ 2021.08 = 5개월. */
+(function () {
+  var START = { y: 2021, m: 4 };
+  function calc(now) {
+    var months = (now.getFullYear() - START.y) * 12 + (now.getMonth() + 1 - START.m) + 1;
+    if (months < 1) months = 1;
+    var y = Math.floor(months / 12), m = months % 12;
+    var full = (y ? y + '년 ' : '') + (m ? m + '개월' : '');
+    full = full.trim() || '1개월 미만';
+    var label = ((y ? y + '년 ' : '') + (m ? m + '개월 ' : '') + '차').trim();
+    return { full: full, label: label };
+  }
+  function paint() {
+    var t = calc(new Date());
+    var a = document.querySelectorAll('[data-tenure]');
+    for (var i = 0; i < a.length; i++) a[i].textContent = t.label;
+    var b = document.querySelectorAll('[data-tenure-short]');
+    for (var j = 0; j < b.length; j++) b[j].textContent = t.full;
+  }
+  paint();
+})();
+</script>
+</body>
+</html>
