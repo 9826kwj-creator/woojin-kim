@@ -171,7 +171,6 @@ body{
 /* ---------- 01 about ---------- */
 .about{ padding:18px 18px 17px; }
 .about-tx{ font-size:14.5px; line-height:1.78; color:var(--ink-2); letter-spacing:-.015em; }
-.about-tx [data-tenure]{ font-weight:800; color:var(--ink); }
 .quote{ position:relative; margin-top:14px; padding:14px 0 2px; border-top:1px solid var(--line); }
 .quote::before{ content:""; position:absolute; left:0; top:16px; bottom:5px; width:2px; border-radius:2px; background:var(--accent); }
 .quote p{ padding-left:12px; font-size:13px; line-height:1.65; font-weight:600; color:var(--quiet); letter-spacing:-.01em; }
@@ -474,8 +473,8 @@ body.bgm-open .bgm-dock{ bottom:calc(24px + env(safe-area-inset-bottom) + var(--
 
     <div class="stats">
       <div class="stat">
-        <span class="stat-k mono">CLINICAL TENURE</span>
-        <strong class="stat-v" data-tenure>5년 9개월 차</strong>
+        <span class="stat-k mono">ROLE</span>
+        <strong class="stat-v">물리치료사</strong>
       </div>
       <div class="stat">
         <span class="stat-k mono">SINCE</span>
@@ -505,7 +504,7 @@ body.bgm-open .bgm-dock{ bottom:calc(24px + env(safe-area-inset-bottom) + var(--
       <span class="sec-en mono">About</span>
     </div>
     <div class="about glass">
-      <p class="about-tx">임상 <span data-tenure>5년 9개월 차</span> 물리치료사입니다. 외래 운동치료 3년(원내 운영 방문재활은 외래치료 시작과 동시에 1년 담당), 재활요양 운동치료와 호흡 물리치료를 경험하며 신경계 물리치료와 기능적 움직임, 호흡 물리치료를 중심으로 근골격·스포츠 재활까지 영역을 넓혀 왔습니다. 2026 나고야 패러 아시안게임 의무지원으로 국제 스포츠 재활 현장을 경험했습니다.</p>
+      <p class="about-tx">물리치료사입니다. 외래 운동치료(원내 운영 방문재활 포함), 재활요양 운동치료와 호흡 물리치료를 경험하며 신경계 물리치료와 기능적 움직임, 호흡 물리치료를 중심으로 근골격·스포츠 재활까지 영역을 넓혀 왔습니다. 2026 나고야 패러 아시안게임 의무지원으로 국제 스포츠 재활 현장을 경험했습니다.</p>
       <blockquote class="quote">
         <p>치료사의 기술이나 자격증을 쌓는 일보다, 환자에게 실제로 더 좋은 치료를 제공하는 것이 늘 1순위였습니다.</p>
       </blockquote>
@@ -793,8 +792,9 @@ body.bgm-open .bgm-dock{ bottom:calc(24px + env(safe-area-inset-bottom) + var(--
 </main>
 
 <script>
-/* 임상 연차 — 경력 기간(2021.04 ~ 현재)에서 매월 자동 계산.
-   포트폴리오 앱과 같은 포함 계산: 2021.04 ~ 2021.08 = 5개월. */
+/* 경력 기간 합계 — 경력 타임라인 머리글의 재직 기간(2021.04 ~ 현재)을 매월 자동 계산.
+   포트폴리오 앱과 같은 포함 계산: 2021.04 ~ 2021.08 = 5개월.
+   상단/소개 문구에는 연차를 표시하지 않는다(v40과 동일) — 연차 덮어쓰기 없음. */
 (function () {
   var START = { y: 2021, m: 4 };
   function calc(now) {
@@ -803,13 +803,10 @@ body.bgm-open .bgm-dock{ bottom:calc(24px + env(safe-area-inset-bottom) + var(--
     var y = Math.floor(months / 12), m = months % 12;
     var full = (y ? y + '년 ' : '') + (m ? m + '개월' : '');
     full = full.trim() || '1개월 미만';
-    var label = ((y ? y + '년 ' : '') + (m ? m + '개월 ' : '') + '차').trim();
-    return { full: full, label: label };
+    return { full: full };
   }
   function paint() {
     var t = calc(new Date());
-    var a = document.querySelectorAll('[data-tenure]');
-    for (var i = 0; i < a.length; i++) a[i].textContent = t.label;
     var b = document.querySelectorAll('[data-tenure-short]');
     for (var j = 0; j < b.length; j++) b[j].textContent = t.full;
   }
