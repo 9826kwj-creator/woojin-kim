@@ -552,7 +552,6 @@ body.bgm-open .bgm-dock{ bottom:calc(24px + env(safe-area-inset-bottom) + var(--
     <div class="career glass">
       <p class="career-meta">
         <span class="mono">2021.04 — 현재</span><span class="pip"></span>
-        <b><span data-tenure-short>5년 9개월</span></b><span class="pip"></span>
         <span>재직 총 3개 기관</span>
       </p>
       <ol class="timeline">
@@ -566,7 +565,7 @@ body.bgm-open .bgm-dock{ bottom:calc(24px + env(safe-area-inset-bottom) + var(--
         </li>
         <li class="tl">
           <div class="tl-head">
-            <span class="tl-period mono">2021.08 — 2026.07 · 5년</span>
+            <span class="tl-period mono">2021.08 — 2026.07</span>
           </div>
           <h3 class="tl-org">SRC재활병원</h3>
           <div class="tl-sub">
@@ -586,7 +585,7 @@ body.bgm-open .bgm-dock{ bottom:calc(24px + env(safe-area-inset-bottom) + var(--
         </li>
         <li class="tl">
           <div class="tl-head">
-            <span class="tl-period mono">2021.04 — 2021.08 · 5개월</span>
+            <span class="tl-period mono">2021.04 — 2021.08</span>
           </div>
           <h3 class="tl-org">일산중심재활병원</h3>
           <p class="tl-desc">신경계 물리치료</p>
@@ -790,29 +789,6 @@ body.bgm-open .bgm-dock{ bottom:calc(24px + env(safe-area-inset-bottom) + var(--
   </footer>
 
 </main>
-
-<script>
-/* 경력 기간 합계 — 경력 타임라인 머리글의 재직 기간(2021.04 ~ 현재)을 매월 자동 계산.
-   포트폴리오 앱과 같은 포함 계산: 2021.04 ~ 2021.08 = 5개월.
-   상단/소개 문구에는 연차를 표시하지 않는다(v40과 동일) — 연차 덮어쓰기 없음. */
-(function () {
-  var START = { y: 2021, m: 4 };
-  function calc(now) {
-    var months = (now.getFullYear() - START.y) * 12 + (now.getMonth() + 1 - START.m) + 1;
-    if (months < 1) months = 1;
-    var y = Math.floor(months / 12), m = months % 12;
-    var full = (y ? y + '년 ' : '') + (m ? m + '개월' : '');
-    full = full.trim() || '1개월 미만';
-    return { full: full };
-  }
-  function paint() {
-    var t = calc(new Date());
-    var b = document.querySelectorAll('[data-tenure-short]');
-    for (var j = 0; j < b.length; j++) b[j].textContent = t.full;
-  }
-  paint();
-})();
-</script>
 
 <!-- ================= BGM — 미니 ♪ 토글 · 볼륨 · audio ================= -->
 <div class="bgm-dock" id="bgm-dock">
