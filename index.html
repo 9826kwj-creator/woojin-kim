@@ -311,11 +311,154 @@ body{
   .aura, .hero-wave, .act-orbit{ display:none; }
   .glass{ box-shadow:none; background:#fff; border-color:#ddd; }
   body{ background:#fff; }
+  .bgm-prompt, .bgm-dock, .bgm-pop, #bgm-audio{ display:none !important; }
+}
+/* ============================================================
+   BGM (jpiano) — 하단 재생 확인 바 · 미니 ♪ 토글 · 볼륨 팝오버
+   기본 OFF · 사용자가 [▶ 재생]을 누를 때만 재생(자동재생 없음) · 기본 볼륨 15%
+   ============================================================ */
+:root{
+  --bgm-glass:rgba(255,255,255,.80);
+  --bgm-glow:rgba(0,113,227,.42);
+  --bgm-glow-end:rgba(0,113,227,0);
+  --bgm-shadow:0 0 0 .5px rgba(0,0,0,.05), 0 12px 34px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.9);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bgm-glass:#17181B;
+    --bgm-glow:rgba(130,143,255,.55);
+    --bgm-glow-end:rgba(130,143,255,0);
+    --bgm-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 16px 38px rgba(0,0,0,.6);
+  }
+}
+.bgm-prompt{
+  position:fixed; left:12px; right:12px; bottom:calc(14px + env(safe-area-inset-bottom));
+  z-index:40; margin:0 auto; max-width:560px;
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px 10px;
+  padding:11px 12px 11px 14px;
+  border:1px solid var(--glass-border); border-radius:20px;
+  background:var(--bgm-glass);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+  box-shadow:var(--bgm-shadow);
+  animation:bgm-in .32s cubic-bezier(.2,.7,.2,1) both;
+}
+.bgm-prompt[hidden]{ display:none; }
+.bgm-prompt-ic{ flex:none; font-size:17px; line-height:1; }
+.bgm-prompt-tx{
+  flex:1 1 150px; min-width:0;
+  font-size:13.5px; font-weight:700; letter-spacing:-.025em; line-height:1.35;
+  color:var(--ink); word-break:keep-all;
+}
+.bgm-prompt-btns{ flex:none; display:flex; gap:6px; margin-left:auto; }
+.bgm-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:36px; padding:0 13px; margin:0; border-radius:999px;
+  font-family:var(--sans); font-size:12.5px; font-weight:750; letter-spacing:-.01em; line-height:1;
+  cursor:pointer; appearance:none; -webkit-appearance:none; touch-action:manipulation;
+  white-space:nowrap;
+  transition:transform .1s ease-out, background-color .15s ease-out, border-color .15s ease-out;
+}
+.bgm-btn:active{ transform:scale(.96); }
+.bgm-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.bgm-btn.ghost{ background:var(--chip); color:var(--ink-2); border:1px solid var(--line); }
+.bgm-btn.solid{ background:var(--accent); color:#fff; border:1px solid var(--accent); }
+@media (prefers-color-scheme: dark){
+  .bgm-btn.solid{ color:#0B0C10; }
+}
+@media (hover: hover){
+  .bgm-btn.ghost:hover{ border-color:var(--line-strong); }
+  .bgm-btn.solid:hover{ filter:brightness(1.06); }
+}
+
+body.bgm-open .wrap{ padding-bottom:calc(116px + env(safe-area-inset-bottom)); }
+
+.bgm-dock{
+  position:fixed; right:14px; bottom:calc(16px + env(safe-area-inset-bottom));
+  z-index:41; display:flex; flex-direction:column; align-items:flex-end; gap:10px;
+  transition:bottom .22s ease-out;
+}
+body.bgm-open .bgm-dock{ bottom:calc(24px + env(safe-area-inset-bottom) + var(--bgm-ph, 0px)); }
+
+.bgm-fab{
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  width:38px; height:38px; margin:0; padding:0; border-radius:50%;
+  border:1px solid var(--glass-border);
+  background:var(--bgm-glass);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+  box-shadow:var(--bgm-shadow);
+  color:var(--quiet); font-family:var(--sans); font-size:17px; line-height:1;
+  cursor:pointer; appearance:none; -webkit-appearance:none; touch-action:manipulation;
+  transition:color .18s ease-out, transform .1s ease-out;
+}
+.bgm-fab:active{ transform:scale(.94); }
+.bgm-fab:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.bgm-fab.is-playing{ color:var(--accent); }
+.bgm-fab.is-playing::after{
+  content:""; position:absolute; inset:-1px; border-radius:50%; pointer-events:none;
+  animation:bgm-pulse 2.2s ease-out infinite;
+}
+@keyframes bgm-in{
+  from{ opacity:0; transform:translateY(6px); }
+  to{ opacity:1; transform:none; }
+}
+@keyframes bgm-pulse{
+  0%{ box-shadow:0 0 0 0 var(--bgm-glow); }
+  70%{ box-shadow:0 0 0 9px var(--bgm-glow-end); }
+  100%{ box-shadow:0 0 0 0 var(--bgm-glow-end); }
+}
+
+.bgm-pop{
+  display:flex; align-items:center; gap:10px;
+  width:216px; max-width:calc(100vw - 28px);
+  padding:10px 12px; border-radius:16px;
+  border:1px solid var(--glass-border);
+  background:var(--bgm-glass);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+  box-shadow:var(--bgm-shadow);
+  animation:bgm-in .18s ease-out both;
+}
+.bgm-pop[hidden]{ display:none; }
+.bgm-pop-play{
+  flex:none; display:inline-flex; align-items:center; justify-content:center;
+  width:36px; height:36px; margin:0; padding:0; border-radius:50%;
+  border:1px solid var(--accent); background:var(--accent); color:#fff;
+  font-family:var(--sans); font-size:13px; line-height:1;
+  cursor:pointer; appearance:none; -webkit-appearance:none; touch-action:manipulation;
+  transition:transform .1s ease-out, filter .12s ease-out;
+}
+.bgm-pop-play:active{ transform:scale(.94); }
+.bgm-pop-play:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+@media (prefers-color-scheme: dark){
+  .bgm-pop-play{ color:#0B0C10; }
+}
+.bgm-pop-vol{ flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:8px; }
+.bgm-pop-vol input[type="range"]{
+  flex:1 1 auto; min-width:0; width:100%; height:28px; margin:0; padding:0;
+  accent-color:var(--accent); cursor:pointer;
+}
+.bgm-pop-val{
+  flex:none; width:34px; text-align:right;
+  font-size:12px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--ink-2);
+}
+@media (hover: hover){
+  .bgm-fab:hover{ color:var(--ink); }
+  .bgm-fab.is-playing:hover{ filter:brightness(1.12); }
+  .bgm-pop-play:hover{ filter:brightness(1.08); }
 }
 </style>
 </head>
 <body>
 <div class="aura" aria-hidden="true"></div>
+
+<!-- ================= BGM — 재생 확인 바 (기본 OFF) ================= -->
+<div class="bgm-prompt" id="bgm-prompt" role="region" aria-label="배경 음악 재생 확인" hidden>
+  <span class="bgm-prompt-ic" aria-hidden="true">🎧</span>
+  <span class="bgm-prompt-tx">잔잔한 음악과 함께 보시겠어요?</span>
+  <span class="bgm-prompt-btns">
+    <button type="button" class="bgm-btn ghost" id="bgm-quiet">조용히 보기</button>
+    <button type="button" class="bgm-btn solid" id="bgm-play">▶ 재생</button>
+  </span>
+</div>
 
 <main class="wrap">
 
@@ -671,6 +814,170 @@ body{
     for (var j = 0; j < b.length; j++) b[j].textContent = t.full;
   }
   paint();
+})();
+</script>
+
+<!-- ================= BGM — 미니 ♪ 토글 · 볼륨 · audio ================= -->
+<div class="bgm-dock" id="bgm-dock">
+  <div class="bgm-pop" id="bgm-pop" role="group" aria-label="배경 음악 조절" hidden>
+    <button type="button" class="bgm-pop-play" id="bgm-toggle" aria-label="배경 음악 재생">▶</button>
+    <div class="bgm-pop-vol">
+      <input type="range" id="bgm-vol" min="0" max="100" step="1" value="15" aria-label="배경 음악 볼륨">
+      <span class="bgm-pop-val" id="bgm-vol-val">15%</span>
+    </div>
+  </div>
+  <button type="button" class="bgm-fab" id="bgm-fab" aria-label="배경 음악 재생 · 볼륨 조절" aria-haspopup="true" aria-expanded="false" aria-controls="bgm-pop" data-state="paused"><span aria-hidden="true">♪</span></button>
+</div>
+<audio id="bgm-audio" src="audio/bgm.mp3" loop preload="none"></audio>
+
+<script>
+/* woojin-kim — BGM 컨트롤러 (오리지널 일본풍 솔로 피아노 · 기본 볼륨 15%).
+   · 진입 시 자동재생 없음 — 소리는 무조건 OFF, [▶ 재생] 탭으로만 시작
+   · 어떤 저장소에도 쓰기·읽기 0회 — 볼륨은 이 방문 동안만 메모리 유지
+   · audio/bgm.mp3 는 preload="none" → 재생할 때만 내려받는다 */
+(function () {
+  'use strict';
+  var DEFAULT_VOL = 0.15;
+  var FADE_MS = 650;
+
+  var promptEl = document.getElementById('bgm-prompt');
+  var quietBtn = document.getElementById('bgm-quiet');
+  var playBtn = document.getElementById('bgm-play');
+  var dock = document.getElementById('bgm-dock');
+  var fab = document.getElementById('bgm-fab');
+  var pop = document.getElementById('bgm-pop');
+  var toggleBtn = document.getElementById('bgm-toggle');
+  var volInput = document.getElementById('bgm-vol');
+  var volVal = document.getElementById('bgm-vol-val');
+  var audio = document.getElementById('bgm-audio');
+  if (!promptEl || !quietBtn || !playBtn || !dock || !fab || !pop || !toggleBtn || !volInput || !volVal || !audio) return;
+
+  var targetVol = DEFAULT_VOL;
+  var fadeTimer = null;
+  var isPlaying = false;
+
+  function clampVol(v) {
+    v = Number(v);
+    if (!isFinite(v)) return DEFAULT_VOL;
+    return Math.min(1, Math.max(0, v));
+  }
+  function syncVolUI() {
+    var pct = Math.round(targetVol * 100);
+    volInput.value = String(pct);
+    volVal.textContent = pct + '%';
+    volInput.setAttribute('aria-valuetext', pct + '%');
+  }
+  function clearFade() {
+    if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+  }
+  function fadeTo(to, ms, done) {
+    clearFade();
+    var from = audio.volume;
+    var start = Date.now();
+    if (!ms) {
+      try { audio.volume = to; } catch (e) {}
+      if (done) done();
+      return;
+    }
+    fadeTimer = setInterval(function () {
+      var t = Math.min(1, (Date.now() - start) / ms);
+      try { audio.volume = Math.min(1, Math.max(0, from + (to - from) * t)); } catch (e) {}
+      if (t >= 1) {
+        clearFade();
+        try { audio.volume = to; } catch (e) {}
+        if (done) done();
+      }
+    }, 30);
+  }
+  function render() {
+    fab.classList.toggle('is-playing', isPlaying);
+    fab.setAttribute('data-state', isPlaying ? 'playing' : 'paused');
+    fab.setAttribute('aria-label', isPlaying ? '배경 음악 일시정지 · 볼륨 조절' : '배경 음악 재생 · 볼륨 조절');
+    fab.setAttribute('aria-expanded', pop.hidden ? 'false' : 'true');
+    toggleBtn.textContent = isPlaying ? '⏸' : '▶';
+    toggleBtn.setAttribute('aria-label', isPlaying ? '배경 음악 일시정지' : '배경 음악 재생');
+  }
+  function measurePrompt() {
+    if (promptEl.hidden) return;
+    var h = promptEl.offsetHeight;
+    if (h > 0) document.documentElement.style.setProperty('--bgm-ph', h + 'px');
+  }
+  function setPromptOpen(open) {
+    promptEl.hidden = !open;
+    document.body.classList.toggle('bgm-open', open);
+    if (open) measurePrompt();
+  }
+  function play() {
+    clearFade();
+    audio.loop = true;
+    try { audio.volume = 0; } catch (e) {}
+    var p = null;
+    try { p = audio.play(); } catch (e) {}
+    isPlaying = true;
+    setPromptOpen(false);
+    render();
+    fadeTo(targetVol, FADE_MS);
+    if (p && p.catch) {
+      p.catch(function () {
+        clearFade();
+        isPlaying = false;
+        try { audio.pause(); } catch (e) {}
+        render();
+      });
+    }
+  }
+  function pause() {
+    isPlaying = false;
+    render();
+    fadeTo(0, 180, function () {
+      try { audio.pause(); } catch (e) {}
+    });
+  }
+
+  /* 진입: 프롬프트 바 표시(소리는 OFF 유지) */
+  setPromptOpen(true);
+  if (typeof ResizeObserver === 'function') {
+    try { new ResizeObserver(measurePrompt).observe(promptEl); } catch (e) {}
+  }
+  window.addEventListener('resize', measurePrompt);
+  window.addEventListener('orientationchange', measurePrompt);
+
+  quietBtn.addEventListener('click', function () { setPromptOpen(false); });
+  playBtn.addEventListener('click', function () { play(); });
+
+  fab.addEventListener('click', function (e) {
+    e.stopPropagation();
+    pop.hidden = !pop.hidden;
+    render();
+  });
+  toggleBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (isPlaying) pause(); else play();
+  });
+  volInput.addEventListener('input', function () {
+    targetVol = clampVol(Number(volInput.value) / 100);
+    clearFade();
+    try { audio.volume = targetVol; } catch (e) {}
+    syncVolUI();
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!pop.hidden && !dock.contains(e.target)) {
+      pop.hidden = true;
+      render();
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !pop.hidden) {
+      pop.hidden = true;
+      render();
+      try { fab.focus(); } catch (err) {}
+    }
+  });
+
+  syncVolUI();
+  try { audio.volume = targetVol; } catch (e) {}
+  render();
 })();
 </script>
 </body>
