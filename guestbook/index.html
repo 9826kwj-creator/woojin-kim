@@ -330,7 +330,7 @@ body.gate-closed #pickSection, body.gate-closed #formSection{ display:none; }
 <main class="wrap">
   <header class="gb-head">
     <a class="back" href="../index.html"><span aria-hidden="true">←</span> 명함으로 돌아가기</a>
-    <h1 class="gb-title" id="gbTitle" aria-label="방명록">방명록<span class="dot" id="titleDot" aria-hidden="true"></span></h1>
+    <h1 class="gb-title" id="gbTitle" aria-label="방명록">방명록</h1>
     <p class="gb-sub">로그인 없이 누구나 · 내 캐릭터를 콕 골라 한 줄 남겨 주세요</p>
     <span class="gb-rule" id="gbRule" aria-hidden="true"></span>
   </header>
@@ -706,7 +706,6 @@ body.gate-closed #pickSection, body.gate-closed #formSection{ display:none; }
      · 화면 어디에도 해금 힌트 문구 없음
      · 주소창은 history.replaceState 로 정리하고, 새로고침 유지용으로 sessionStorage 에만 기록 */
   var UNLOCK_KEY = 'woojin-gb-end';
-  var dot = document.getElementById('titleDot');
   var rule = document.getElementById('gbRule');
 
   function unlockHidden(announce) {
@@ -716,7 +715,6 @@ body.gate-closed #pickSection, body.gate-closed #formSection{ display:none; }
     hiddenWrap.classList.add('open');
     hiddenWrap.setAttribute('aria-hidden', 'false');
     rule.classList.add('pet');
-    dot.classList.add('pop');
     void hiddenGrid.offsetWidth;
     [].forEach.call(hiddenGrid.children, function (el) { el.classList.add('pop'); });
     if (announce) {
