@@ -326,6 +326,45 @@ body.gate-closed #pickSection, body.gate-closed #formSection{ display:none; }
 @media (prefers-reduced-motion: reduce){
   .hidden-wrap.open, .hol-wrap.open, .entry.fresh, .hcell.pop{ animation:none; }
 }
+
+/* ---------- 운영자 모드(수정·삭제) — 소유자 해금 + 운영자 암호 확인 뒤에만 조용히 나타난다 ---------- */
+.adm-entry{ margin-left:6px; height:24px; padding:0 9px; border-radius:7px; border:1px solid rgba(30,41,59,.22); background:#fff; color:var(--accent); font-size:11px; font-weight:600; letter-spacing:-.01em; cursor:pointer; }
+.adm-entry[hidden]{ display:none !important; }
+.adm-entry:active{ opacity:.6; }
+.adm-bar{ margin-top:8px; display:flex; align-items:center; gap:6px; padding:7px 10px; border-radius:10px; background:var(--accent); color:#fff; font-size:11.5px; font-weight:600; letter-spacing:-.01em; }
+.adm-bar[hidden]{ display:none !important; }
+.adm-bar .adm-dot{ width:6px; height:6px; border-radius:50%; background:#7FE0A8; flex:none; }
+.adm-bar .adm-sp{ flex:1 1 auto; }
+.adm-bar .adm-exit{ height:24px; padding:0 9px; border-radius:7px; border:1px solid rgba(255,255,255,.35); background:transparent; color:#fff; font-size:11px; font-weight:600; cursor:pointer; }
+.adm-bar .adm-exit:active{ opacity:.6; }
+.entry.adm-on{ align-items:flex-start; }
+.e-actions{ display:flex; gap:6px; margin-top:6px; }
+.adm-act{ height:26px; padding:0 10px; border-radius:7px; border:1px solid var(--line-strong); background:#fff; color:var(--ink-2); font-size:11px; font-weight:600; letter-spacing:-.01em; cursor:pointer; }
+.adm-act:active{ opacity:.6; }
+.adm-act.danger{ color:#B42318; border-color:rgba(180,35,24,.28); }
+.adm-overlay{ position:fixed; inset:0; z-index:70; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(17,24,39,.42); }
+.adm-overlay[hidden]{ display:none !important; }
+.adm-dialog{ width:100%; max-width:342px; max-height:calc(100vh - 36px); overflow:auto; padding:16px 14px 13px; border-radius:16px; background:#fff; box-shadow:0 18px 48px rgba(17,24,39,.26); }
+.adm-dialog h3{ font-size:15px; font-weight:700; letter-spacing:-.02em; color:var(--ink); }
+.adm-dialog .adm-sub{ margin-top:3px; font-size:11.5px; line-height:1.45; color:var(--quiet); word-break:break-word; }
+.adm-dialog input[type=password], .adm-dialog input[type=text], .adm-dialog textarea{ display:block; width:100%; margin-top:8px; padding:9px 11px; border-radius:10px; border:1px solid var(--line-strong); background:#fff; color:var(--ink); font-size:14px; outline:none; }
+.adm-dialog textarea{ height:84px; resize:none; line-height:1.4; }
+.adm-dialog input:focus, .adm-dialog textarea:focus{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.adm-field-h{ margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.adm-field-h span{ font-size:11px; font-weight:600; color:var(--ink); }
+.adm-field-h .adm-cnt{ font-size:10.5px; font-weight:400; color:var(--faint); font-variant-numeric:tabular-nums; }
+.adm-maskrow{ margin-top:6px; display:flex; align-items:center; gap:8px; }
+.adm-maskrow button{ height:28px; padding:0 10px; border-radius:8px; border:1px solid rgba(30,41,59,.22); background:var(--accent-soft); color:var(--accent); font-size:11.5px; font-weight:600; cursor:pointer; }
+.adm-maskrow button:disabled{ opacity:.4; cursor:default; }
+.adm-maskrow .adm-prev{ font-size:11px; color:var(--quiet); }
+.adm-maskrow .adm-prev b{ color:var(--ink); font-weight:600; }
+.adm-err{ min-height:15px; margin-top:7px; font-size:11.5px; font-weight:500; color:#B42318; }
+.adm-btns{ display:flex; gap:8px; margin-top:9px; }
+.adm-btns button{ flex:1 1 0; height:40px; border-radius:10px; border:0; font-size:13.5px; font-weight:600; cursor:pointer; }
+.adm-btns .adm-cancel{ background:var(--chip); color:var(--ink-2); }
+.adm-btns .adm-ok{ background:var(--accent); color:#fff; }
+.adm-btns .adm-ok.danger{ background:#B42318; }
+.adm-btns button:disabled{ opacity:.55; }
 </style>
 </head>
 <body class="gate-pending">
@@ -336,6 +375,14 @@ body.gate-closed #pickSection, body.gate-closed #formSection{ display:none; }
     <p class="gb-sub">로그인 없이 누구나 · 내 캐릭터를 콕 골라 한 줄 남겨 주세요</p>
     <span class="gb-rule" id="gbRule" aria-hidden="true"></span>
   </header>
+
+  <!-- 🛡 운영자 모드 배지: 운영자 암호 확인(로그인) 성공 때만 보인다 -->
+  <div class="adm-bar" id="admBar" hidden role="status">
+    <span class="adm-dot" aria-hidden="true"></span>
+    <span>운영자 모드</span>
+    <span class="adm-sp"></span>
+    <button type="button" class="adm-exit" id="admExit">나가기</button>
+  </div>
 
   <!-- ⏳ 오픈 전 카운트다운: GET open:false 일 때만 보인다. 정각이 되면 자동으로 사라지고 입력 폼이 열린다 -->
   <section class="card gate" id="gateCard" aria-label="오픈 안내" hidden>
@@ -354,7 +401,7 @@ body.gate-closed #pickSection, body.gate-closed #formSection{ display:none; }
   <section class="card pick" id="pickSection" aria-label="캐릭터 고르기">
     <!-- 👑 작성자 전용 피규어(o1): 잠금 해제(전용 모드)일 때만 나타나고 자동 선택된다 -->
     <div class="owner-wrap" id="ownerWrap" hidden>
-      <div class="ow-head"><span aria-hidden="true">👑</span><span>전용 피규어</span><span class="ow-sub">작성자 모드</span></div>
+      <div class="ow-head"><span aria-hidden="true">👑</span><span>전용 피규어</span><span class="ow-sub">작성자 모드</span><button type="button" class="adm-entry" id="admEntry" hidden>관리</button></div>
       <div class="grid owner-grid" id="ownerGrid" role="group" aria-label="전용 캐릭터"></div>
     </div>
     <div class="pick-head">
@@ -424,6 +471,45 @@ body.gate-closed #pickSection, body.gate-closed #formSection{ display:none; }
 
   <p class="footnote">로그인·쿠키 없이 <b>안전하게 저장</b>되며 · 스팸·비속어 차단 · 문제 글 숨김</p>
 </main>
+
+<!-- 🛡 운영자 확인 모달 — 운영자 모드일 때만 쓰인다 (기본 hidden) -->
+<div class="adm-overlay" id="admLogin" hidden role="dialog" aria-modal="true" aria-labelledby="admLoginTitle">
+  <div class="adm-dialog">
+    <h3 id="admLoginTitle">운영자 확인</h3>
+    <p class="adm-sub">운영자 암호를 입력하면 글을 수정·삭제할 수 있어요.</p>
+    <input id="admPass" type="password" placeholder="운영자 암호" aria-label="운영자 암호" autocomplete="off" maxlength="64">
+    <div class="adm-err" id="admLoginErr" role="alert"></div>
+    <div class="adm-btns"><button type="button" class="adm-cancel" id="admLoginCancel">취소</button><button type="button" class="adm-ok" id="admLoginOk">확인</button></div>
+  </div>
+</div>
+
+<!-- ✏️ 글 수정 모달 -->
+<div class="adm-overlay" id="admEdit" hidden role="dialog" aria-modal="true" aria-labelledby="admEditTitle">
+  <div class="adm-dialog">
+    <h3 id="admEditTitle">글 수정</h3>
+    <p class="adm-sub" id="admEditMeta"></p>
+    <div class="adm-field-h"><span>이름</span></div>
+    <input id="admEditName" type="text" maxlength="10" placeholder="표시할 이름" aria-label="표시할 이름" autocomplete="off">
+    <div class="adm-maskrow">
+      <button type="button" id="admMaskBtn">이름 가리기</button>
+      <span class="adm-prev">→ <b id="admMaskPrev">김*진</b> 으로 표시</span>
+    </div>
+    <div class="adm-field-h"><span>본문</span><span class="adm-cnt"><b id="admEditCnt">0</b>/200</span></div>
+    <textarea id="admEditMsg" maxlength="200" placeholder="본문" aria-label="본문"></textarea>
+    <div class="adm-err" id="admEditErr" role="alert"></div>
+    <div class="adm-btns"><button type="button" class="adm-cancel" id="admEditCancel">취소</button><button type="button" class="adm-ok" id="admEditOk">저장</button></div>
+  </div>
+</div>
+
+<!-- 🗑 삭제 확인 모달 -->
+<div class="adm-overlay" id="admDel" hidden role="dialog" aria-modal="true" aria-labelledby="admDelTitle">
+  <div class="adm-dialog">
+    <h3 id="admDelTitle">글을 삭제할까요?</h3>
+    <p class="adm-sub" id="admDelMeta"></p>
+    <div class="adm-err" id="admDelErr" role="alert"></div>
+    <div class="adm-btns"><button type="button" class="adm-cancel" id="admDelCancel">취소</button><button type="button" class="adm-ok danger" id="admDelOk">삭제</button></div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -496,7 +582,8 @@ body.gate-closed #pickSection, body.gate-closed #formSection{ display:none; }
 
   /* ---- state ---- */
   var state = { gender:'m', sel:{ m:0, f:0, h:-1, hol:-1, owner:false }, nameMode:'anon', unlocked:false, holiday:null, entries:[], total:0, loaded:false, sending:false,
-    ownerToken:'', owner:false, openAtMs:0, skew:0, gateTimer:null };
+    ownerToken:'', owner:false, openAtMs:0, skew:0, gateTimer:null,
+    adminToken:'', admin:false, editingId:null, deletingId:null };
   var grid = document.getElementById('charGrid');
   var hiddenGrid = document.getElementById('hiddenGrid');
   var hiddenWrap = document.getElementById('hiddenWrap');
@@ -545,11 +632,13 @@ body.gate-closed #pickSection, body.gate-closed #formSection{ display:none; }
     }
     paintOwner();
     syncName();
+    syncAdminUi();
   }
   function leaveOwnerMode() {
     state.owner = false; state.sel.owner = false;
     ownerWrap.hidden = true;
     paintOwner(); paintGrid(); if (state.unlocked) paintHidden(); paintHoliday(); syncName();
+    syncAdminUi();
   }
 
   function paintGrid() {
@@ -820,6 +909,19 @@ body.gate-closed #pickSection, body.gate-closed #formSection{ display:none; }
     top.appendChild(nm); top.appendChild(tg); top.appendChild(tm);
     var body = document.createElement('p'); body.className = 'e-msg'; body.textContent = e.message;
     main.appendChild(top); main.appendChild(body);
+    /* 운영자 모드일 때만 카드마다 수정·삭제 버튼 (일반 방문자 화면에는 절대 그리지 않는다) */
+    if (state.admin) {
+      d.className += ' adm-on';
+      var acts = document.createElement('div'); acts.className = 'e-actions';
+      var editB = document.createElement('button'); editB.type = 'button'; editB.className = 'adm-act'; editB.textContent = '수정';
+      editB.setAttribute('aria-label', e.display_name + ' 글 수정');
+      editB.addEventListener('click', function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); openEditModal(e.id); });
+      var delB = document.createElement('button'); delB.type = 'button'; delB.className = 'adm-act danger'; delB.textContent = '삭제';
+      delB.setAttribute('aria-label', e.display_name + ' 글 삭제');
+      delB.addEventListener('click', function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); openDeleteModal(e.id); });
+      acts.appendChild(editB); acts.appendChild(delB);
+      main.appendChild(acts);
+    }
     d.appendChild(stage); d.appendChild(main);
     return d;
   }
@@ -898,6 +1000,285 @@ body.gate-closed #pickSection, body.gate-closed #formSection{ display:none; }
         document.body.classList.remove('gate-pending');
       });
   }
+
+  /* ---- 🛡 운영자 모드 (모든 글 수정·마스킹 · 삭제) ----
+     · 입구: 소유자 비밀 코드 해금(전용 모드) 때만 전용 피규어 헤더에 작은 '관리' 버튼이 조용히 나타난다.
+     · '관리' → 운영자 암호 입력 → POST /api/admin/login (서버 PBKDF2-SHA256 검증) → 2시간 세션 토큰.
+     · 토큰은 브라우저 메모리(state.adminToken)와 sessionStorage 에만 둔다(localStorage 사용 안 함).
+     · 일반 방문자에게는 어떤 버튼·배지·힌트도 보이지 않는다(전부 hidden, state.admin 일 때만 렌더). */
+  var ADMIN_KEY = 'woojin-gb-admin';
+  var admEntry = document.getElementById('admEntry');
+  var admBar = document.getElementById('admBar');
+  var admExit = document.getElementById('admExit');
+  var admLogin = document.getElementById('admLogin');
+  var admPass = document.getElementById('admPass');
+  var admLoginErr = document.getElementById('admLoginErr');
+  var admLoginCancel = document.getElementById('admLoginCancel');
+  var admLoginOk = document.getElementById('admLoginOk');
+  var admEdit = document.getElementById('admEdit');
+  var admEditMeta = document.getElementById('admEditMeta');
+  var admEditName = document.getElementById('admEditName');
+  var admEditMsg = document.getElementById('admEditMsg');
+  var admEditCnt = document.getElementById('admEditCnt');
+  var admMaskBtn = document.getElementById('admMaskBtn');
+  var admMaskPrev = document.getElementById('admMaskPrev');
+  var admEditErr = document.getElementById('admEditErr');
+  var admEditCancel = document.getElementById('admEditCancel');
+  var admEditOk = document.getElementById('admEditOk');
+  var admDel = document.getElementById('admDel');
+  var admDelMeta = document.getElementById('admDelMeta');
+  var admDelErr = document.getElementById('admDelErr');
+  var admDelCancel = document.getElementById('admDelCancel');
+  var admDelOk = document.getElementById('admDelOk');
+
+  function syncAdminUi() {
+    admBar.hidden = !state.admin;
+    admEntry.hidden = !(state.owner && !state.admin);
+  }
+  function findEntry(id) {
+    for (var i = 0; i < state.entries.length; i++) if (state.entries[i].id === id) return state.entries[i];
+    return null;
+  }
+  function enterAdminMode(token) {
+    state.adminToken = token;
+    state.admin = true;
+    try { sessionStorage.setItem(ADMIN_KEY, token); } catch (e) {}
+    syncAdminUi();
+    if (state.loaded) renderList(null);
+  }
+  function clearAdminLocal() {
+    state.adminToken = ''; state.admin = false; state.editingId = null; state.deletingId = null;
+    try { sessionStorage.removeItem(ADMIN_KEY); } catch (e) {}
+    syncAdminUi();
+    if (state.loaded) renderList(null);
+  }
+  function verifyAdminToken() {
+    var tok = state.adminToken;
+    if (!tok) return;
+    fetch(API_BASE + '/api/admin/session', { method:'GET', cache:'no-store', headers:{ 'Authorization':'Bearer ' + tok } })
+      .then(function (r) { return r.json().then(function (d) { return { status:r.status, data:d }; }).catch(function () { return { status:r.status, data:null }; }); })
+      .then(function (res) {
+        if (state.adminToken !== tok) return;
+        if (res.status === 200 && res.data && res.data.ok) enterAdminMode(tok);
+        else clearAdminLocal();
+      })
+      .catch(function () {});
+  }
+
+  /* 로그인 모달 */
+  function openLoginModal() {
+    if (state.admin) return;
+    admPass.value = '';
+    admLoginErr.textContent = '';
+    admLoginOk.disabled = false;
+    admLogin.hidden = false;
+    setTimeout(function () { try { admPass.focus(); } catch (e) {} }, 30);
+  }
+  function closeLoginModal() {
+    admLogin.hidden = true;
+    admPass.value = '';
+    admLoginErr.textContent = '';
+    admLoginOk.disabled = false;
+  }
+  function submitAdminLogin() {
+    if (admLoginOk.disabled) return;
+    var pass = admPass.value.trim();
+    if (!pass) { admLoginErr.textContent = '운영자 암호를 입력해 주세요'; admPass.focus(); return; }
+    admLoginOk.disabled = true; admLoginErr.textContent = '';
+    fetch(API_BASE + '/api/admin/login', {
+      method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ passcode: pass })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { status:r.status, data:d }; }).catch(function () { return { status:r.status, data:null }; }); })
+      .then(function (res) {
+        admLoginOk.disabled = false;
+        if (res.status === 200 && res.data && res.data.ok && res.data.token) {
+          var tok = res.data.token;
+          closeLoginModal();
+          enterAdminMode(tok);
+          showToast('운영자 모드가 열렸어요', false, 2200);
+        } else if (res.status === 401) {
+          admLoginErr.textContent = '암호가 맞지 않아요';
+          try { admPass.select(); } catch (e) {}
+        } else if (res.status === 429) {
+          admLoginErr.textContent = '시도가 많아요. 잠시 후 다시 시도해 주세요';
+        } else {
+          admLoginErr.textContent = '지금은 확인할 수 없어요. 잠시 후 다시 시도해 주세요';
+        }
+      })
+      .catch(function () {
+        admLoginOk.disabled = false;
+        admLoginErr.textContent = '연결을 확인하고 다시 시도해 주세요';
+      });
+  }
+  function adminLogout() {
+    var tok = state.adminToken;
+    if (tok) {
+      fetch(API_BASE + '/api/admin/logout', { method:'POST', headers:{ 'Authorization':'Bearer ' + tok } }).catch(function () {});
+    }
+    clearAdminLocal();
+    showToast('운영자 모드에서 나왔어요', false, 2000);
+  }
+  function handleAdminAuthFail(status) {
+    if (status === 401) {
+      closeEditModal(); closeDeleteModal(); clearAdminLocal();
+      showToast('운영자 세션이 끝났어요. 다시 확인해 주세요', false, 2800);
+      return true;
+    }
+    return false;
+  }
+
+  /* 수정 모달 */
+  function syncEditModal() {
+    var nm = admEditName.value.trim();
+    admMaskBtn.disabled = !(nm && nm !== '익명' && nm.indexOf('*') === -1);
+    admMaskPrev.textContent = maskName(nm) || '*';
+    admEditCnt.textContent = String(Array.from(admEditMsg.value).length);
+  }
+  function openEditModal(id) {
+    var e = findEntry(id);
+    if (!e) return;
+    state.editingId = id;
+    admEditErr.textContent = '';
+    admEditMeta.textContent = '#' + e.id + ' · ' + tagOf(e) + ' · ' + (e.display_name || '');
+    admEditName.value = e.display_name || '';
+    admEditMsg.value = e.message || '';
+    admEditOk.disabled = false;
+    syncEditModal();
+    admEdit.hidden = false;
+    setTimeout(function () { try { admEditMsg.focus(); } catch (err) {} }, 30);
+  }
+  function closeEditModal() {
+    admEdit.hidden = true;
+    state.editingId = null;
+    admEditErr.textContent = '';
+    admEditOk.disabled = false;
+  }
+  function submitEdit() {
+    if (state.editingId == null || admEditOk.disabled) return;
+    var id = state.editingId;
+    var name = admEditName.value.trim();
+    var message = admEditMsg.value.trim();
+    var nlen = Array.from(name).length, mlen = Array.from(message).length;
+    if (nlen < 1 || nlen > 10) { admEditErr.textContent = '이름은 1~10글자로 적어 주세요'; admEditName.focus(); return; }
+    if (mlen < 1) { admEditErr.textContent = '본문을 한 줄 적어 주세요'; admEditMsg.focus(); return; }
+    if (mlen > 200) { admEditErr.textContent = '본문은 200자까지 저장할 수 있어요'; return; }
+    admEditOk.disabled = true; admEditErr.textContent = '';
+    fetch(API_BASE + '/api/admin/entries/' + id, {
+      method:'PATCH',
+      headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + state.adminToken },
+      body: JSON.stringify({ display_name: name, message: message })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { status:r.status, data:d }; }).catch(function () { return { status:r.status, data:null }; }); })
+      .then(function (res) {
+        admEditOk.disabled = false;
+        if (handleAdminAuthFail(res.status)) return;
+        var data = res.data;
+        if (res.status === 200 && data && data.ok) {
+          if (data.entry) {
+            for (var i = 0; i < state.entries.length; i++) {
+              if (state.entries[i].id === id) {
+                var old = state.entries[i];
+                state.entries[i] = Object.assign({}, old, data.entry);
+                break;
+              }
+            }
+            state.entries = sortEntries(state.entries);
+          }
+          if (typeof data.total === 'number') state.total = data.total;
+          closeEditModal();
+          renderList(null);
+          showToast('수정했어요', false, 2000);
+        } else if (res.status === 404) {
+          closeEditModal();
+          loadEntries();
+          showToast('글을 찾을 수 없어요', false, 2400);
+        } else {
+          var code = data && data.error;
+          admEditErr.textContent = (code === 'bad_name' && '이름은 1~10글자로 적어 주세요')
+            || (code === 'empty_message' && '본문을 한 줄 적어 주세요')
+            || (code === 'too_long' && '본문은 200자까지 저장할 수 있어요')
+            || '저장하지 못했어요. 잠시 후 다시 시도해 주세요';
+        }
+      })
+      .catch(function () {
+        admEditOk.disabled = false;
+        admEditErr.textContent = '연결을 확인하고 다시 시도해 주세요';
+      });
+  }
+
+  /* 삭제 확인 모달 */
+  function openDeleteModal(id) {
+    var e = findEntry(id);
+    if (!e) return;
+    state.deletingId = id;
+    admDelErr.textContent = '';
+    admDelOk.disabled = false;
+    var snip = Array.from((e.message || '').replace(/\n/g, ' '));
+    var shortMsg = snip.length > 26 ? snip.slice(0, 26).join('') + '…' : snip.join('');
+    admDelMeta.textContent = '#' + e.id + ' · ' + (e.display_name || '') + (shortMsg ? ' — ' + shortMsg : '');
+    admDel.hidden = false;
+    setTimeout(function () { try { admDelCancel.focus(); } catch (err) {} }, 30);
+  }
+  function closeDeleteModal() {
+    admDel.hidden = true;
+    state.deletingId = null;
+    admDelErr.textContent = '';
+    admDelOk.disabled = false;
+  }
+  function submitDelete() {
+    if (state.deletingId == null || admDelOk.disabled) return;
+    var id = state.deletingId;
+    admDelOk.disabled = true; admDelErr.textContent = '';
+    fetch(API_BASE + '/api/admin/entries/' + id, {
+      method:'DELETE', headers:{ 'Authorization':'Bearer ' + state.adminToken }
+    })
+      .then(function (r) { return r.json().then(function (d) { return { status:r.status, data:d }; }).catch(function () { return { status:r.status, data:null }; }); })
+      .then(function (res) {
+        admDelOk.disabled = false;
+        if (handleAdminAuthFail(res.status)) return;
+        var data = res.data;
+        if (res.status === 200 && data && data.ok) {
+          state.entries = state.entries.filter(function (x) { return x.id !== id; });
+          state.total = typeof data.total === 'number' ? data.total : state.entries.length;
+          closeDeleteModal();
+          renderList(null);
+          showToast('삭제했어요', false, 2000);
+        } else if (res.status === 404) {
+          closeDeleteModal();
+          loadEntries();
+          showToast('이미 삭제된 글이에요', false, 2400);
+        } else {
+          admDelErr.textContent = '삭제하지 못했어요. 잠시 후 다시 시도해 주세요';
+        }
+      })
+      .catch(function () {
+        admDelOk.disabled = false;
+        admDelErr.textContent = '연결을 확인하고 다시 시도해 주세요';
+      });
+  }
+
+  admEntry.addEventListener('click', openLoginModal);
+  admExit.addEventListener('click', adminLogout);
+  admLoginCancel.addEventListener('click', closeLoginModal);
+  admLoginOk.addEventListener('click', submitAdminLogin);
+  admPass.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); submitAdminLogin(); } });
+  admLogin.addEventListener('click', function (ev) { if (ev.target === admLogin) closeLoginModal(); });
+  admEditCancel.addEventListener('click', closeEditModal);
+  admEditOk.addEventListener('click', submitEdit);
+  admEditName.addEventListener('input', syncEditModal);
+  admEditMsg.addEventListener('input', syncEditModal);
+  admMaskBtn.addEventListener('click', function () { admEditName.value = maskName(admEditName.value.trim()); syncEditModal(); });
+  admEdit.addEventListener('click', function (ev) { if (ev.target === admEdit) closeEditModal(); });
+  admDelCancel.addEventListener('click', closeDeleteModal);
+  admDelOk.addEventListener('click', submitDelete);
+  admDel.addEventListener('click', function (ev) { if (ev.target === admDel) closeDeleteModal(); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    if (!admDel.hidden) closeDeleteModal();
+    else if (!admEdit.hidden) closeEditModal();
+    else if (!admLogin.hidden) closeLoginModal();
+  });
+  syncAdminUi();
 
   var submitBtn = document.getElementById('submit');
   var submitLabel = document.getElementById('submitLabel');
@@ -1004,7 +1385,10 @@ body.gate-closed #pickSection, body.gate-closed #formSection{ display:none; }
 
   /* ---- 시작: sessionStorage 에 남은 전용 토큰(있으면)으로 GET → 서버가 owner:true 일 때만 전용 모드 ---- */
   try { state.ownerToken = sessionStorage.getItem(OWNER_KEY) || ''; } catch (e) {}
+  try { state.adminToken = sessionStorage.getItem(ADMIN_KEY) || ''; } catch (e) {}
   loadEntries();
+  /* 운영자 세션 토큰(2시간)이 남아 있으면 서버에 유효 여부를 확인한 뒤에만 운영자 모드로 복원 */
+  if (state.adminToken) verifyAdminToken();
 })();
 </script>
 </body>
